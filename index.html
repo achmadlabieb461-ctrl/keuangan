@@ -14,9 +14,7 @@
   
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- LIBRARY UNTUK EXPORT EXCEL -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <!-- LIBRARY SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <script>
@@ -85,7 +83,6 @@
       --color-accent-text: #000000;
     }
 
-    /* ===== TEMA PRESETS ===== */
     .theme-midnight {
       --color-bg: #0B1120;
       --color-card: #1E293B;
@@ -143,45 +140,47 @@
       --color-accent-text: #FFFFFF;
     }
 
-    /* ===== GLASSMORPHISM (Efek Kaca Transparan) ===== */
+    /* ===== PERBAIKAN GLASSMORPHISM ===== */
     .glass-mode {
       --color-bg: transparent !important;
     }
+    /* Kartu utama dibuat lebih solid (opacity naik) agar teks jelas */
     .glass-mode .bg-appCard {
-      background-color: rgba(255, 255, 255, 0.55) !important;
-      backdrop-filter: blur(20px) saturate(150%) !important;
-      -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
-      border-color: rgba(255, 255, 255, 0.6) !important;
+      background-color: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(24px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
     }
+    /* Tombol input dan secondary background */
     .glass-mode .bg-appBg {
-      background-color: rgba(255, 255, 255, 0.4) !important;
+      background-color: rgba(255, 255, 255, 0.5) !important;
     }
+    /* Versi Gelap */
     .dark.glass-mode .bg-appCard,
     .theme-midnight.glass-mode .bg-appCard,
     .theme-cyberpunk.glass-mode .bg-appCard {
-      background-color: rgba(30, 41, 59, 0.55) !important;
-      border-color: rgba(255, 255, 255, 0.1) !important;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+      background-color: rgba(30, 41, 59, 0.85) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
     }
     .dark.glass-mode .bg-appBg,
     .theme-midnight.glass-mode .bg-appBg,
     .theme-cyberpunk.glass-mode .bg-appBg {
-      background-color: rgba(15, 23, 42, 0.4) !important;
+      background-color: rgba(15, 23, 42, 0.6) !important;
     }
-    .glass-mode .nav-desktop-btn, .glass-mode .nav-mobile-btn {
-      backdrop-filter: blur(10px);
-    }
+    
+    /* Sidebar & Navbar Bawah */
     .glass-mode aside, .glass-mode nav.fixed {
-      background-color: rgba(255, 255, 255, 0.55) !important;
-      backdrop-filter: blur(20px) !important;
-      -webkit-backdrop-filter: blur(20px) !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
+      background-color: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
     }
     .dark.glass-mode aside, .dark.glass-mode nav.fixed,
     .theme-midnight.glass-mode aside, .theme-midnight.glass-mode nav.fixed,
     .theme-cyberpunk.glass-mode aside, .theme-cyberpunk.glass-mode nav.fixed {
-      background-color: rgba(30, 41, 59, 0.55) !important;
+      background-color: rgba(30, 41, 59, 0.85) !important;
       border-color: rgba(255, 255, 255, 0.1) !important;
     }
 
@@ -242,7 +241,6 @@
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* ===== ASSET CARD: EDIT MODE / SHAKE / DRAG-REORDER ===== */
     @keyframes assetShake {
       0%, 100% { transform: rotate(0deg); }
       25%      { transform: rotate(-2deg); }
@@ -275,20 +273,13 @@
       position: relative;
     }
 
-    /* ===== ASSET DONUT CHART ===== */
     .asset-donut-segment {
       transition: stroke-width 0.25s ease, opacity 0.25s ease;
       cursor: pointer;
     }
-    .asset-donut-segment:hover {
-      stroke-width: 30;
-    }
-    .asset-donut-segment.active {
-      stroke-width: 32;
-    }
-    #asset-donut-wrapper {
-      position: relative;
-    }
+    .asset-donut-segment:hover { stroke-width: 30; }
+    .asset-donut-segment.active { stroke-width: 32; }
+    #asset-donut-wrapper { position: relative; }
     #asset-donut-wrapper::before {
       content: '';
       position: absolute;
@@ -299,21 +290,15 @@
       pointer-events: none;
     }
 
-    /* ===== THEME SELECTOR ===== */
-    .theme-btn {
-      transition: all 0.2s ease;
-    }
-    .theme-btn:hover {
-      transform: translateY(-2px);
-    }
+    .theme-btn { transition: all 0.2s ease; }
+    .theme-btn:hover { transform: translateY(-2px); }
   </style>
 </head>
 <body class="bg-appBg text-appTextPrimary font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-appAccent selection:text-appTextPrimary transition-colors duration-200">
 
   <!-- BACKGROUND IMAGE ELEMENT -->
   <div id="custom-bg" class="fixed inset-0 -z-10 bg-cover bg-center transition-all duration-500" style="display: none;"></div>
-  <!-- OVERLAY UNTUK MEMASTIKAN TEKS TETAP TERBACA -->
-  <div id="custom-bg-overlay" class="fixed inset-0 -z-10 bg-black/20 dark:bg-black/40 backdrop-blur-[2px] transition-all duration-500" style="display: none;"></div>
+  <div id="custom-bg-overlay" class="fixed inset-0 -z-10 bg-black/30 dark:bg-black/60 backdrop-blur-[2px] transition-all duration-500" style="display: none;"></div>
 
   <div class="w-full max-w-[1300px] mx-auto min-h-screen flex flex-col md:flex-row relative">
 
@@ -360,7 +345,8 @@
 
     <main class="flex-1 min-w-0 pb-28 md:pb-12 pt-4 md:pt-8 px-4 sm:px-6 lg:px-8 max-w-5xl">
 
-      <header class="flex items-center justify-between mb-6 md:mb-8">
+      <!-- PERBAIKAN HEADER: Dibungkus Card agar jelas saat mode kaca -->
+      <header class="bg-appCard p-4 rounded-card border border-appBorder shadow-appCard flex items-center justify-between mb-6 md:mb-8">
         <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('profile')">
           <img id="user-avatar-header" src="..." alt="Foto Profil" class="w-11 h-11 rounded-full object-cover border-2 border-appAccent shadow-sm group-hover:scale-105 transition-transform" />
           <div>
@@ -370,7 +356,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="switchTab('profile')" class="w-10 h-10 rounded-full bg-appCard border border-appBorder flex items-center justify-center text-appTextPrimary shadow-appCard hover:border-appAccent transition-colors">
+          <button onclick="switchTab('profile')" class="w-10 h-10 rounded-full bg-appBg border border-appBorder flex items-center justify-center text-appTextPrimary hover:border-appAccent transition-colors">
             <i data-lucide="user" class="w-4 h-4"></i>
           </button>
         </div>
@@ -490,19 +476,30 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 overflow-x-auto pb-2">
-          <button onclick="filterTransactions('semua')" id="filter-semua" class="tx-filter-btn active-filter px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appTextPrimary text-appBg shadow-sm">Semua</button>
-          <button onclick="filterTransactions('Pemasukan')" id="filter-pemasukan" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appCard text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Pemasukan</button>
-          <button onclick="filterTransactions('Pengeluaran')" id="filter-pengeluaran" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appCard text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Pengeluaran</button>
-          <button onclick="filterTransactions('Transfer')" id="filter-transfer" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appCard text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Transfer</button>
-        </div>
+        <!-- PERBAIKAN: Filter Tipe dan Tanggal dibungkus dalam Card -->
+        <div class="bg-appCard p-4 sm:p-5 rounded-card border border-appBorder shadow-appCard space-y-4">
+          <div>
+            <span class="text-[10px] font-bold text-appTextMuted uppercase tracking-wider mb-2 block">Tipe Transaksi</span>
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+              <button onclick="filterTransactions('semua')" id="filter-semua" class="tx-filter-btn active-filter px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appTextPrimary text-appBg shadow-sm">Semua</button>
+              <button onclick="filterTransactions('Pemasukan')" id="filter-pemasukan" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Pemasukan</button>
+              <button onclick="filterTransactions('Pengeluaran')" id="filter-pengeluaran" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Pengeluaran</button>
+              <button onclick="filterTransactions('Transfer')" id="filter-transfer" class="tx-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Transfer</button>
+            </div>
+          </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-bold text-appTextMuted uppercase tracking-wider mr-1">Tanggal:</span>
-          <button onclick="setDateFilter('all')" id="date-filter-all" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appTextPrimary text-appBg shadow-sm">Semua</button>
-          <button onclick="setDateFilter('today')" id="date-filter-today" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appCard text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Hari Ini</button>
-          <button onclick="setDateFilter('yesterday')" id="date-filter-yesterday" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appCard text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Kemarin</button>
-          <input type="date" id="date-filter-custom" onchange="setCustomDateFilter(this.value)" class="bg-appCard border border-appBorder rounded-pill py-1.5 px-3 text-xs font-semibold text-appTextPrimary focus:outline-none focus:border-appTextPrimary" />
+          <div class="pt-3 border-t border-appBorder">
+            <span class="text-[10px] font-bold text-appTextMuted uppercase tracking-wider mb-2 block">Filter Tanggal</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setDateFilter('all')" id="date-filter-all" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appTextPrimary text-appBg shadow-sm">Semua</button>
+              <button onclick="setDateFilter('today')" id="date-filter-today" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Hari Ini</button>
+              <button onclick="setDateFilter('yesterday')" id="date-filter-yesterday" class="date-filter-btn px-4 py-2 rounded-pill text-xs font-semibold whitespace-nowrap transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary border border-appBorder">Kemarin</button>
+              
+              <div class="relative flex items-center ml-auto">
+                <input type="date" id="date-filter-custom" onchange="setCustomDateFilter(this.value)" class="bg-appBg border border-appBorder rounded-pill py-2 pl-3 pr-8 text-xs font-semibold text-appTextPrimary focus:outline-none focus:border-appTextPrimary" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="tx-date-summary" class="hidden bg-appCard p-4 rounded-card border border-appBorder shadow-appCard">
@@ -597,7 +594,7 @@
         <div class="bg-appCard p-4 rounded-card border border-appBorder shadow-appCard space-y-3">
           <span class="text-xs font-semibold text-appTextSecondary block">Pilih Rentang / Periode Analisis:</span>
           
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
             <button onclick="setTimeframeMode('today')" id="tfm-today" class="tfm-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-appTextPrimary text-appBg shadow-sm whitespace-nowrap">Hari Ini</button>
             <button onclick="setTimeframeMode('custom_date')" id="tfm-custom_date" class="tfm-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary whitespace-nowrap">Pilih Tanggal</button>
             <button onclick="setTimeframeMode('month')" id="tfm-month" class="tfm-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-appBg text-appTextSecondary hover:text-appTextPrimary whitespace-nowrap">Bulanan</button>
@@ -709,7 +706,40 @@
           </div>
         </div>
 
-        <!-- KUSTOMISASI BACKGROUND & GLASSMORPHISM -->
+        <!-- FITUR BARU: KELOLA KATEGORI -->
+        <div class="bg-appCard p-6 rounded-card border border-appBorder shadow-appCard space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-base text-appTextPrimary">Kelola Kategori Transaksi</h3>
+              <p class="text-xs text-appTextSecondary">Atur kategori untuk Pemasukan & Pengeluaran</p>
+            </div>
+            <button onclick="openCategoryModal()" class="bg-appAccent text-appAccentText px-3 py-1.5 rounded-button text-xs font-bold shadow-sm flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- List Pemasukan -->
+            <div class="bg-appBg p-4 rounded-xl border border-appBorder">
+              <h4 class="text-xs font-bold text-appIncome mb-3 flex items-center gap-2">
+                <i data-lucide="arrow-down-left" class="w-4 h-4"></i> Pemasukan
+              </h4>
+              <div id="category-list-income" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            <!-- List Pengeluaran -->
+            <div class="bg-appBg p-4 rounded-xl border border-appBorder">
+              <h4 class="text-xs font-bold text-appExpense mb-3 flex items-center gap-2">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i> Pengeluaran
+              </h4>
+              <div id="category-list-expense" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-appCard p-6 rounded-card border border-appBorder shadow-appCard space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base text-appTextPrimary">Kustomisasi Latar (Background)</h3>
@@ -742,11 +772,9 @@
                 <button type="button" onclick="removeBackground()" id="btn-remove-bg" class="hidden bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/50 px-3 rounded-button text-xs font-semibold transition-colors shrink-0">Hapus</button>
               </div>
             </div>
-            <p class="text-[10px] text-appTextMuted mt-2">Disarankan gambar landscape (lanskap). Otomatis dikompres.</p>
           </div>
         </div>
 
-        <!-- TEMA WARNA -->
         <div class="bg-appCard p-6 rounded-card border border-appBorder shadow-appCard space-y-4">
           <h3 class="font-bold text-base text-appTextPrimary">Tema Warna Aplikasi</h3>
           <p class="text-xs text-appTextSecondary mb-2">Pilih skema warna yang paling nyaman untuk mata Anda.</p>
@@ -805,7 +833,7 @@
                 </div>
                 <div>
                   <span class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 block">Export Tahunan</span>
-                  <span class="text-[11px] text-emerald-600/70 dark:text-emerald-500/70">Laporan 1 tahun penuh</span>
+                  <span class="text-[11px] text-emerald-600/70 dark:text-emerald-500/70">Laporan 3 Sheet</span>
                 </div>
               </div>
               <div class="flex gap-2">
@@ -821,7 +849,7 @@
                 </div>
                 <div>
                   <span class="text-sm font-semibold text-blue-700 dark:text-blue-400 block">Export Bulanan</span>
-                  <span class="text-[11px] text-blue-600/70 dark:text-blue-500/70">Laporan 1 bulan penuh</span>
+                  <span class="text-[11px] text-blue-600/70 dark:text-blue-500/70">Laporan 3 Sheet</span>
                 </div>
               </div>
               <div class="flex gap-2">
@@ -849,7 +877,7 @@
 
     </main>
 
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-appCard/90 backdrop-blur-md border-t border-appBorder px-4 py-2 z-30 flex items-center justify-around shadow-floating">
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-appCard border-t border-appBorder px-4 py-2 z-30 flex items-center justify-around shadow-floating backdrop-blur-md">
       <button onclick="switchTab('home')" id="nav-mobile-home" class="nav-mobile-btn active flex flex-col items-center gap-1 p-2 text-appTextPrimary">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
         <span class="text-[10px] font-semibold">Beranda</span>
@@ -873,7 +901,7 @@
 
   </div>
 
-  <!-- MODAL 1: ADD TRANSAKSI -->
+  <!-- MODAL: ADD TRANSAKSI -->
   <div id="tx-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div class="bg-appCard w-full sm:max-w-md rounded-t-card sm:rounded-card p-6 border border-appBorder shadow-floating transform translate-y-8 transition-transform duration-200">
       <div class="flex items-center justify-between mb-5">
@@ -918,12 +946,7 @@
         <div>
           <label class="text-xs font-medium text-appTextSecondary block mb-1">Kategori</label>
           <select id="input-tx-category" class="w-full bg-appBg border border-appBorder rounded-button py-3 px-4 text-sm text-appTextPrimary focus:outline-none focus:border-appTextPrimary transition-colors">
-            <option value="Makanan & Minuman">Makanan & Minuman</option>
-            <option value="Gaji & Penghasilan">Gaji & Penghasilan</option>
-            <option value="Belanja">Belanja</option>
-            <option value="Tagihan & Listrik">Tagihan & Listrik</option>
-            <option value="Transportasi">Transportasi</option>
-            <option value="Lainnya">Lainnya</option>
+            <!-- Diisi oleh JS -->
           </select>
         </div>
 
@@ -937,7 +960,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: TRANSFER -->
+  <!-- MODAL: TRANSFER -->
   <div id="transfer-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div class="bg-appCard w-full sm:max-w-md rounded-t-card sm:rounded-card p-6 border border-appBorder shadow-floating transform translate-y-8 transition-transform duration-200">
       <div class="flex items-center justify-between mb-5">
@@ -984,7 +1007,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ASSET (DENGAN UPLOAD LOGO) -->
+  <!-- MODAL: ASSET -->
   <div id="asset-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div class="bg-appCard w-full sm:max-w-md rounded-t-card sm:rounded-card p-6 border border-appBorder shadow-floating transform translate-y-8 transition-transform duration-200 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-5">
@@ -1037,7 +1060,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: PROFILE -->
+  <!-- MODAL: PROFILE -->
   <div id="profile-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div class="bg-appCard w-full sm:max-w-md rounded-t-card sm:rounded-card p-6 border border-appBorder shadow-floating transform translate-y-8 transition-transform duration-200">
       <div class="flex items-center justify-between mb-5">
@@ -1065,6 +1088,41 @@
     </div>
   </div>
 
+  <!-- MODAL: KATEGORI BARU -->
+  <div id="category-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div class="bg-appCard w-full sm:max-w-sm rounded-t-card sm:rounded-card p-6 border border-appBorder shadow-floating transform translate-y-8 transition-transform duration-200">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-bold text-lg text-appTextPrimary">Tambah Kategori</h3>
+        <button onclick="closeModal('category-modal')" class="w-8 h-8 rounded-full bg-appBg flex items-center justify-center text-appTextSecondary hover:text-appTextPrimary transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="category-form" onsubmit="handleSaveCategory(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-medium text-appTextSecondary block mb-1">Tipe Transaksi</label>
+          <select id="input-cat-type" required class="w-full bg-appBg border border-appBorder rounded-button py-3 px-4 text-sm text-appTextPrimary focus:outline-none focus:border-appTextPrimary transition-colors">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-medium text-appTextSecondary block mb-1">Nama Kategori Baru</label>
+          <input type="text" id="input-cat-name" required placeholder="Cth: Beli Kopi" class="w-full bg-appBg border border-appBorder rounded-button py-3 px-4 text-sm text-appTextPrimary focus:outline-none focus:border-appTextPrimary transition-colors" />
+        </div>
+        <div>
+          <label class="text-xs font-medium text-appTextSecondary block mb-1">Jenis Arus Kas (Untuk Laporan Excel)</label>
+          <select id="input-cat-cashflow" required class="w-full bg-appBg border border-appBorder rounded-button py-3 px-4 text-sm text-appTextPrimary focus:outline-none focus:border-appTextPrimary transition-colors">
+            <option value="Rutin">Arus Kas Rutin (Biaya Hidup)</option>
+            <option value="Aset">Arus Kas Aset & Pengembangan Diri</option>
+            <option value="Utang">Arus Kas Utang & Cicilan</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-appAccent hover:bg-appAccentHover text-appAccentText font-bold text-sm py-3.5 px-4 rounded-button transition-all shadow-sm mt-2">Simpan Kategori</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // 1. INISIALISASI SUPABASE (GANTI BAGIAN INI)
@@ -1075,7 +1133,7 @@
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ==========================================
-    // 2. STATE VARIABEL (Mulai Kosong)
+    // 2. STATE VARIABEL
     // ==========================================
     let assets = [];
     let transactions = [];
@@ -1086,13 +1144,37 @@
     let isGlassMode = JSON.parse(localStorage.getItem('lumina_glassmode')) || false;
     let customBgImage = localStorage.getItem('lumina_bg_image') || '';
 
+    // Default Categories jika belum ada di localStorage
+    const defaultCategories = {
+      income: [
+        { id: 'inc-1', name: 'Gaji Bulanan', cashflow: 'Rutin' },
+        { id: 'inc-2', name: 'Bonus & THR', cashflow: 'Rutin' },
+        { id: 'inc-3', name: 'Freelance', cashflow: 'Rutin' },
+        { id: 'inc-4', name: 'Dividen & Bunga', cashflow: 'Aset' },
+        { id: 'inc-5', name: 'Pencairan Investasi', cashflow: 'Aset' },
+        { id: 'inc-6', name: 'Pencairan Pinjaman', cashflow: 'Utang' }
+      ],
+      expense: [
+        { id: 'exp-1', name: 'Makan & Minum', cashflow: 'Rutin' },
+        { id: 'exp-2', name: 'Transportasi', cashflow: 'Rutin' },
+        { id: 'exp-3', name: 'Sewa Kos/Kontrakan', cashflow: 'Rutin' },
+        { id: 'exp-4', name: 'Belanja Bulanan', cashflow: 'Rutin' },
+        { id: 'exp-5', name: 'Tagihan Listrik/Air', cashflow: 'Rutin' },
+        { id: 'exp-6', name: 'Beli Emas/Reksa Dana', cashflow: 'Aset' },
+        { id: 'exp-7', name: 'Kursus/Laptop Kerja', cashflow: 'Aset' },
+        { id: 'exp-8', name: 'Cicilan KPR/Motor/Mobil', cashflow: 'Utang' },
+        { id: 'exp-9', name: 'Bayar Kartu Kredit/Utang', cashflow: 'Utang' }
+      ]
+    };
+
+    let categories = JSON.parse(localStorage.getItem('lumina_categories')) || defaultCategories;
+
     let currentModalType = 'Pengeluaran';
     let currentFilter = 'semua';
     let currentTimeframeMode = 'today'; 
     let tempAvatar = '';
     let tempAssetLogo = '';
 
-    /* ===== STATE BARU: DONUT CHART & FILTER TANGGAL ===== */
     const GLOW_COLORS = [
       '#00E5FF', '#FF3D71', '#FFD600', '#00FF9D', '#B14EFF',
       '#FF7A00', '#0091FF', '#FF0055', '#00FFC2', '#FFB800'
@@ -1102,13 +1184,11 @@
     let draggedAssetCard = null;
     let selectedDonutIndex = null; 
 
-    /* ===== CHART STATE (BERANDA) ===== */
     let chartMode = 'daily';
     let chartData = [];
     let selectedBarIndex = null;
     let chartBootstrapped = false;
 
-    /* ===== CHART STATE (STATISTIK - PEMASUKAN) ===== */
     let statChartMode = 'daily';
     let statChartData = [];
     let statSelectedBarIndex = null;
@@ -1133,21 +1213,17 @@
     }
 
     function applyTheme() {
-      // Terapkan Dark Mode
       if (isDarkMode) document.documentElement.classList.add('dark');
       else document.documentElement.classList.remove('dark');
       
-      // Terapkan Warna Tema
       document.documentElement.classList.remove('theme-midnight', 'theme-sunset', 'theme-monochrome', 'theme-cyberpunk');
       if (currentTheme !== 'lumina') {
         document.documentElement.classList.add(`theme-${currentTheme}`);
       }
 
-      // Terapkan Glass Mode
       if (isGlassMode) document.body.classList.add('glass-mode');
       else document.body.classList.remove('glass-mode');
 
-      // Terapkan Background Custom
       const bgEl = document.getElementById('custom-bg');
       const bgOverlay = document.getElementById('custom-bg-overlay');
       const bgPreview = document.getElementById('bg-preview');
@@ -1225,7 +1301,7 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          const maxSize = 1080; // Resolusi maksimal untuk background
+          const maxSize = 1080; 
           let w = img.width;
           let h = img.height;
           
@@ -1245,14 +1321,13 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
           
-          // Kompresi ke JPEG dengan kualitas 0.7 agar ringan
           customBgImage = canvas.toDataURL('image/jpeg', 0.7);
           
           try {
             localStorage.setItem('lumina_bg_image', customBgImage);
             applyTheme();
           } catch (error) {
-            alert('Gambar terlalu besar untuk disimpan di browser. Coba gambar dengan ukuran lebih kecil.');
+            alert('Gambar terlalu besar untuk disimpan di browser.');
           }
         };
         img.src = e.target.result;
@@ -1268,7 +1343,68 @@
     }
 
     // ==========================================
-    // 4. LOAD DATA DARI SUPABASE
+    // 4. KELOLA KATEGORI
+    // ==========================================
+    function renderCategories() {
+      const incList = document.getElementById('category-list-income');
+      const expList = document.getElementById('category-list-expense');
+      
+      const createItem = (cat, type) => `
+        <div class="flex items-center justify-between bg-appCard p-2.5 rounded-lg border border-appBorder text-xs">
+          <div>
+            <span class="font-semibold text-appTextPrimary block">${cat.name}</span>
+            <span class="text-[10px] text-appTextMuted">${cat.cashflow}</span>
+          </div>
+          <button onclick="deleteCategory('${cat.id}', '${type}')" class="text-red-400 hover:text-red-600 p-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+
+      incList.innerHTML = categories.income.map(c => createItem(c, 'income')).join('') || '<p class="text-[10px] text-appTextMuted italic">Belum ada kategori.</p>';
+      expList.innerHTML = categories.expense.map(c => createItem(c, 'expense')).join('') || '<p class="text-[10px] text-appTextMuted italic">Belum ada kategori.</p>';
+      
+      lucide.createIcons();
+    }
+
+    function openCategoryModal() {
+      document.getElementById('input-cat-name').value = '';
+      document.getElementById('input-cat-type').value = currentModalType === 'Pengeluaran' ? 'expense' : 'income';
+      openModal('category-modal');
+    }
+
+    function handleSaveCategory(e) {
+      e.preventDefault();
+      const type = document.getElementById('input-cat-type').value; // 'income' atau 'expense'
+      const name = document.getElementById('input-cat-name').value;
+      const cashflow = document.getElementById('input-cat-cashflow').value;
+
+      categories[type].push({ id: 'cat-' + Date.now(), name, cashflow });
+      localStorage.setItem('lumina_categories', JSON.stringify(categories));
+      
+      renderCategories();
+      populateTxCategories(); // Update dropdown transaksi
+      closeModal('category-modal');
+    }
+
+    function deleteCategory(id, type) {
+      if (!confirm('Hapus kategori ini?')) return;
+      categories[type] = categories[type].filter(c => c.id !== id);
+      localStorage.setItem('lumina_categories', JSON.stringify(categories));
+      renderCategories();
+      populateTxCategories();
+    }
+
+    function populateTxCategories() {
+      const select = document.getElementById('input-tx-category');
+      if (!select) return;
+      
+      const list = currentModalType === 'Pengeluaran' ? categories.expense : categories.income;
+      select.innerHTML = list.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    }
+
+    // ==========================================
+    // 5. LOAD DATA DARI SUPABASE
     // ==========================================
     async function loadDataFromSupabase() {
       try {
@@ -1297,7 +1433,6 @@
         document.getElementById('input-tx-date').value = todayStr;
         document.getElementById('stat-input-date').value = todayStr;
         document.getElementById('stat-input-month').value = monthStr;
-        
         document.getElementById('export-year').value = todayStr.substring(0, 4);
         document.getElementById('export-month').value = monthStr;
 
@@ -1311,15 +1446,17 @@
         renderCashflowChart();
         updateStatChartModeButtons();
         renderStatIncomeChart();
+        renderCategories();
+        populateTxCategories();
         lucide.createIcons();
       } catch (error) {
         console.error('Gagal memuat data:', error);
-        alert('Gagal terhubung ke database. Periksa koneksi internet atau konfigurasi Supabase Anda.');
+        alert('Gagal terhubung ke database.');
       }
     }
 
     // ==========================================
-    // 5. RENDER FUNCTIONS (Sama seperti sebelumnya)
+    // 6. RENDER FUNCTIONS (Sama seperti sebelumnya)
     // ==========================================
     function renderUserProfile() {
       document.getElementById('header-user-name').textContent = userProfile.name || 'User';
@@ -1349,41 +1486,31 @@
     function getOrderedAssets() {
       let order = [];
       try { order = JSON.parse(localStorage.getItem('lumina_asset_order')) || []; } catch (e) { order = []; }
-
       const remaining = new Map(assets.map(a => [a.id, a]));
       const ordered = [];
-
       order.forEach(id => {
         if (remaining.has(id)) { ordered.push(remaining.get(id)); remaining.delete(id); }
       });
       assets.forEach(a => {
         if (remaining.has(a.id)) { ordered.push(a); remaining.delete(a.id); }
       });
-
       return ordered;
     }
 
     function saveAssetOrderFromDOM() {
       const grid = document.getElementById('assets-grid');
       if (!grid) return;
-      const ids = Array.from(grid.querySelectorAll('.asset-card'))
-        .map(el => el.dataset.assetId)
-        .filter(Boolean);
+      const ids = Array.from(grid.querySelectorAll('.asset-card')).map(el => el.dataset.assetId).filter(Boolean);
       if (ids.length) localStorage.setItem('lumina_asset_order', JSON.stringify(ids));
     }
 
     function updateAssetEditButton() {
       const btn = document.getElementById('btn-asset-edit-toggle');
       if (!btn) return;
-
       btn.className = assetEditMode
         ? 'bg-appAccent hover:bg-appAccentHover text-appAccentText border border-appAccent font-semibold text-xs py-2.5 px-4 rounded-button transition-colors flex items-center gap-2 shadow-sm'
         : 'bg-appCard border border-appBorder hover:bg-appBg text-appTextPrimary font-semibold text-xs py-2.5 px-4 rounded-button transition-colors flex items-center gap-2';
-
-      btn.innerHTML = assetEditMode
-        ? `<i data-lucide="check" class="w-4 h-4"></i> Selesai`
-        : `<i data-lucide="pencil" class="w-4 h-4"></i> Edit`;
-
+      btn.innerHTML = assetEditMode ? `<i data-lucide="check" class="w-4 h-4"></i> Selesai` : `<i data-lucide="pencil" class="w-4 h-4"></i> Edit`;
       lucide.createIcons();
     }
 
@@ -1402,10 +1529,8 @@
         if (!assetEditMode) return;
         if (e.button !== undefined && e.button !== 0) return;
         if (e.target.closest('button')) return;
-
         const card = e.target.closest('.asset-card');
         if (!card) return;
-
         draggedAssetCard = card;
         card.classList.add('asset-dragging');
         try { card.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1415,19 +1540,13 @@
       grid.addEventListener('pointermove', (e) => {
         if (!draggedAssetCard) return;
         e.preventDefault();
-
         const under = document.elementFromPoint(e.clientX, e.clientY);
         if (!under) return;
-
         const target = under.closest('.asset-card');
         if (!target || target === draggedAssetCard) return;
-
         const rect = target.getBoundingClientRect();
         const cols = window.getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
-        const insertAfter = cols > 1
-          ? e.clientX > rect.left + rect.width / 2
-          : e.clientY > rect.top + rect.height / 2;
-
+        const insertAfter = cols > 1 ? e.clientX > rect.left + rect.width / 2 : e.clientY > rect.top + rect.height / 2;
         if (insertAfter) target.after(draggedAssetCard);
         else target.before(draggedAssetCard);
       });
@@ -1438,18 +1557,13 @@
         draggedAssetCard = null;
         saveAssetOrderFromDOM();
       };
-
       grid.addEventListener('pointerup', endDrag);
       grid.addEventListener('pointercancel', endDrag);
     }
 
-    /* ===== DONUT CHART ALOKASI ASET ===== */
+    /* ===== DONUT CHART ===== */
     function selectDonutSegment(index) {
-      if (selectedDonutIndex === index) {
-        selectedDonutIndex = null;
-      } else {
-        selectedDonutIndex = index;
-      }
+      selectedDonutIndex = (selectedDonutIndex === index) ? null : index;
       renderAssetDonut();
     }
 
@@ -1461,61 +1575,36 @@
 
       const total = assets.reduce((s, a) => s + Number(a.balance || 0), 0);
       totalEl.textContent = formatRp(total);
-
-      const withBalance = assets
-        .filter(a => Number(a.balance) > 0)
-        .sort((a, b) => Number(b.balance) - Number(a.balance));
+      const withBalance = assets.filter(a => Number(a.balance) > 0).sort((a, b) => Number(b.balance) - Number(a.balance));
 
       if (total <= 0 || withBalance.length === 0) {
         group.innerHTML = '';
-        if (infoEl) infoEl.innerHTML = '<p class="text-xs text-appTextMuted text-center py-6">Belum ada aset dengan saldo untuk ditampilkan.</p>';
+        if (infoEl) infoEl.innerHTML = '<p class="text-xs text-appTextMuted text-center py-6">Belum ada aset dengan saldo.</p>';
         return;
       }
 
-      const R = 70;
-      const CIRC = 2 * Math.PI * R;
-      const GAP = withBalance.length > 1 ? 4 : 0;
-
-      let acc = 0;
-      let segHtml = '';
-      
+      const R = 70; const CIRC = 2 * Math.PI * R; const GAP = withBalance.length > 1 ? 4 : 0;
+      let acc = 0; let segHtml = '';
       window._donutSegments = withBalance;
 
       withBalance.forEach((ast, i) => {
         const color = GLOW_COLORS[i % GLOW_COLORS.length];
         const pct = (Number(ast.balance) / total) * 100;
         const segLen = (pct / 100) * CIRC;
-        
         let visibleLen = segLen - GAP;
         if (visibleLen < 1) visibleLen = 1;
 
-        const dashArray = withBalance.length > 1 
-          ? `${visibleLen.toFixed(2)} ${(CIRC - visibleLen).toFixed(2)}` 
-          : `${CIRC.toFixed(2)} ${CIRC.toFixed(2)}`;
-        
+        const dashArray = withBalance.length > 1 ? `${visibleLen.toFixed(2)} ${(CIRC - visibleLen).toFixed(2)}` : `${CIRC.toFixed(2)} ${CIRC.toFixed(2)}`;
         const dashOffset = withBalance.length > 1 ? (-acc).toFixed(2) : 0;
-        
         const isActive = selectedDonutIndex === i;
 
         segHtml += `
-          <circle class="asset-donut-segment ${isActive ? 'active' : ''}"
-            cx="100" cy="100" r="${R}"
-            fill="none"
-            stroke="${color}"
-            stroke-width="24"
-            stroke-linecap="butt"
-            transform="rotate(-90 100 100)"
-            stroke-dasharray="${dashArray}"
-            stroke-dashoffset="${dashOffset}"
-            onclick="selectDonutSegment(${i})"
-            style="filter: drop-shadow(0 0 6px ${color});">
+          <circle class="asset-donut-segment ${isActive ? 'active' : ''}" cx="100" cy="100" r="${R}" fill="none" stroke="${color}" stroke-width="24" stroke-linecap="butt" transform="rotate(-90 100 100)" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" onclick="selectDonutSegment(${i})" style="filter: drop-shadow(0 0 6px ${color});">
             <title>${ast.name}: ${pct.toFixed(1)}%</title>
           </circle>
         `;
-
         acc += segLen;
       });
-
       group.innerHTML = segHtml;
 
       if (infoEl) {
@@ -1523,7 +1612,6 @@
           const ast = window._donutSegments[selectedDonutIndex];
           const color = GLOW_COLORS[selectedDonutIndex % GLOW_COLORS.length];
           const pct = (Number(ast.balance) / total) * 100;
-          
           infoEl.innerHTML = `
             <div class="text-center md:text-left transition-all duration-300">
               <div class="text-sm font-bold mb-1" style="color: ${color}">${ast.name}</div>
@@ -1546,7 +1634,6 @@
     function renderAssets() {
       const grid = document.getElementById('assets-grid');
       let total = assets.reduce((sum, a) => sum + Number(a.balance), 0);
-
       grid.classList.toggle('asset-edit-mode', assetEditMode);
 
       if (assets.length === 0) {
@@ -1557,11 +1644,7 @@
 
       grid.innerHTML = getOrderedAssets().map((ast, idx) => {
         let pct = total > 0 ? ((ast.balance / total) * 100).toFixed(1) : 0;
-
-        const visual = ast.logo
-          ? `<img src="${ast.logo}" alt="${ast.name}" class="w-full h-full object-cover" />`
-          : `<i data-lucide="${ast.icon || 'wallet'}" class="w-5 h-5"></i>`;
-
+        const visual = ast.logo ? `<img src="${ast.logo}" alt="${ast.name}" class="w-full h-full object-cover" />` : `<i data-lucide="${ast.icon || 'wallet'}" class="w-5 h-5"></i>`;
         const editClasses = assetEditMode ? 'asset-shaking' : '';
         const editStyle = assetEditMode ? `animation-delay:${(idx % 8) * 45}ms;` : '';
 
@@ -1598,8 +1681,7 @@
       const summaryEl = document.getElementById('tx-date-summary');
 
       const todayStr = getLocalDateStr();
-      const yDate = new Date();
-      yDate.setDate(yDate.getDate() - 1);
+      const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
       const yesterdayStr = getLocalDateStr(yDate);
 
       let targetDate = null;
@@ -1639,27 +1721,19 @@
       const createTxHtml = (tx) => {
         const isIncome = tx.type === 'Pemasukan';
         const isTransfer = tx.type === 'Transfer';
-        
         let amountSign = isIncome ? '+' : '-';
         let amountClass = isIncome ? 'text-appIncome' : 'text-appTextPrimary';
-        if (isTransfer) {
-          amountSign = '↔';
-          amountClass = 'text-blue-500';
-        }
+        if (isTransfer) { amountSign = '↔'; amountClass = 'text-blue-500'; }
 
         const iconName = isIncome ? 'arrow-down-left' : (isTransfer ? 'arrow-left-right' : 'shopping-bag');
         let visual = `<i data-lucide="${iconName}" class="w-5 h-5"></i>`;
 
         if (isTransfer) {
           const fromAst = assets.find(a => a.id === tx.fromAssetId);
-          if (fromAst && fromAst.logo) {
-            visual = `<img src="${fromAst.logo}" class="w-full h-full object-cover" />`;
-          }
+          if (fromAst && fromAst.logo) visual = `<img src="${fromAst.logo}" class="w-full h-full object-cover" />`;
         } else {
           const ast = assets.find(a => a.id === tx.assetId);
-          if (ast && ast.logo) {
-            visual = `<img src="${ast.logo}" class="w-full h-full object-cover" />`;
-          }
+          if (ast && ast.logo) visual = `<img src="${ast.logo}" class="w-full h-full object-cover" />`;
         }
 
         return `
@@ -1692,10 +1766,8 @@
 
     function setChartMode(mode) {
       if (chartMode === mode) return;
-      chartMode = mode;
-      selectedBarIndex = null;
-      updateChartModeButtons();
-      renderCashflowChart();
+      chartMode = mode; selectedBarIndex = null;
+      updateChartModeButtons(); renderCashflowChart();
     }
 
     function updateChartModeButtons() {
@@ -1740,7 +1812,6 @@
     function buildChartData(mode) {
       const now = new Date();
       const buckets = [];
-
       const toLocalDateStr = (date) => {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1752,27 +1823,18 @@
         for (let i = 6; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
           const key = toLocalDateStr(d);
-          buckets.push({
-            label: `${d.getDate()}`,
-            title: `${d.getDate()} ${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`,
-            match: (t) => (t.date || '').startsWith(key)
-          });
+          buckets.push({ label: `${d.getDate()}`, title: `${d.getDate()} ${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`, match: (t) => (t.date || '').startsWith(key) });
         }
       } else if (mode === 'monthly') {
         for (let i = 6; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
           const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          buckets.push({
-            label: MONTH_SHORT[d.getMonth()],
-            title: `${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`,
-            match: (t) => (t.date || '').startsWith(key)
-          });
+          buckets.push({ label: MONTH_SHORT[d.getMonth()], title: `${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`, match: (t) => (t.date || '').startsWith(key) });
         }
       }
 
       return buckets.map(b => {
-        let inflow = 0;
-        let outflow = 0;
+        let inflow = 0, outflow = 0;
         transactions.forEach(t => {
           if (!b.match(t)) return;
           if (t.type === 'Pemasukan') inflow += Number(t.amount);
@@ -1802,40 +1864,26 @@
 
       const total = chartData.reduce((s, d) => s + d.cashflow, 0);
       totalEl.textContent = (total < 0 ? '- ' : '') + formatRp(Math.abs(total));
-      totalEl.className = 'text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 truncate ' +
-        (total < 0 ? 'text-appExpense' : 'text-appTextPrimary');
+      totalEl.className = 'text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 truncate ' + (total < 0 ? 'text-appExpense' : 'text-appTextPrimary');
       periodEl.textContent = chartMode === 'daily' ? '7 hari terakhir' : '7 bulan terakhir';
 
       const maxVal = Math.max(...chartData.map(d => Math.max(0, d.cashflow)), 0);
-      let step = niceCeil(maxVal / 4);
-      if (!step) step = 25000;
+      let step = niceCeil(maxVal / 4); if (!step) step = 25000;
       const top = step * 4;
 
-      gridEl.innerHTML = [0, 1, 2, 3, 4].map(i =>
-        `<div class="absolute left-0 right-0 border-t border-appBorder" style="bottom:${i * 25}%"></div>`
-      ).join('');
-
+      gridEl.innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="absolute left-0 right-0 border-t border-appBorder" style="bottom:${i * 25}%"></div>`).join('');
       yAxisEl.innerHTML = [0, 1, 2, 3, 4].map(i => {
         const v = (top * i) / 4;
-        return `<span class="absolute right-0 text-[10px] font-medium text-appTextMuted leading-none"
-                      style="bottom:${i * 25}%; transform: translateY(50%);">${fmtShort(v)}</span>`;
+        return `<span class="absolute right-0 text-[10px] font-medium text-appTextMuted leading-none" style="bottom:${i * 25}%; transform: translateY(50%);">${fmtShort(v)}</span>`;
       }).join('');
 
       barsEl.innerHTML = chartData.map((d, i) => {
         const isActive = i === selectedBarIndex;
         const isPositive = d.cashflow > 0;
         const heightPct = isPositive ? Math.max((d.cashflow / top) * 100, 3) : 0;
-
-        const barClass = isPositive
-          ? (isActive ? 'chart-bar-active' : 'chart-bar-idle')
-          : 'chart-bar-empty';
-
+        const barClass = isPositive ? (isActive ? 'chart-bar-active' : 'chart-bar-idle') : 'chart-bar-empty';
         const styleH = isPositive ? `height:${heightPct}%` : 'height:4px';
-
-        const marker = (isActive && isPositive) ? `
-          <span class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#0F5132] ring-[2.5px] ring-white shadow-md z-10"></span>
-          <span class="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-white/60"></span>
-        ` : '';
+        const marker = (isActive && isPositive) ? `<span class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#0F5132] ring-[2.5px] ring-white shadow-md z-10"></span><span class="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-white/60"></span>` : '';
 
         return `
           <div class="chart-col flex-1 h-full flex items-end cursor-pointer" onclick="selectChartBar(${i})">
@@ -1846,9 +1894,7 @@
         `;
       }).join('');
 
-      xAxisEl.innerHTML = chartData.map((d, i) =>
-        `<span class="flex-1 text-center text-[10px] font-bold transition-colors ${i === selectedBarIndex ? 'text-appTextPrimary' : 'text-appTextMuted'}">${d.label}</span>`
-      ).join('');
+      xAxisEl.innerHTML = chartData.map((d, i) => `<span class="flex-1 text-center text-[10px] font-bold transition-colors ${i === selectedBarIndex ? 'text-appTextPrimary' : 'text-appTextMuted'}">${d.label}</span>`).join('');
 
       requestAnimationFrame(renderChartTooltip);
       lucide.createIcons();
@@ -1860,8 +1906,7 @@
       if (!tooltipEl || !canvasEl) return;
 
       if (selectedBarIndex === null || !chartData[selectedBarIndex]) {
-        tooltipEl.classList.add('hidden', 'opacity-0');
-        return;
+        tooltipEl.classList.add('hidden', 'opacity-0'); return;
       }
 
       const d = chartData[selectedBarIndex];
@@ -1884,16 +1929,13 @@
       `;
 
       tooltipEl.classList.remove('hidden');
-
       const col = document.querySelectorAll('#chart-bars .chart-col')[selectedBarIndex];
       if (!col) return;
       const bar = col.querySelector('.chart-bar');
       const canvasRect = canvasEl.getBoundingClientRect();
       const colRect = col.getBoundingClientRect();
       const barRect = bar.getBoundingClientRect();
-
-      const tw = tooltipEl.offsetWidth;
-      const th = tooltipEl.offsetHeight;
+      const tw = tooltipEl.offsetWidth; const th = tooltipEl.offsetHeight;
 
       let left = (colRect.left - canvasRect.left) + (colRect.width / 2) - (tw / 2);
       left = Math.max(2, Math.min(left, canvasRect.width - tw - 2));
@@ -1909,10 +1951,8 @@
 
     function setStatChartMode(mode) {
       if (statChartMode === mode) return;
-      statChartMode = mode;
-      statSelectedBarIndex = null;
-      updateStatChartModeButtons();
-      renderStatIncomeChart();
+      statChartMode = mode; statSelectedBarIndex = null;
+      updateStatChartModeButtons(); renderStatIncomeChart();
     }
 
     function updateStatChartModeButtons() {
@@ -1931,11 +1971,8 @@
     function buildStatChartData(mode) {
       const now = new Date();
       const buckets = [];
-
       const toLocalDateStr = (date) => {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
+        const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, '0'); const d = String(date.getDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
       };
 
@@ -1943,21 +1980,13 @@
         for (let i = 29; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
           const key = toLocalDateStr(d);
-          buckets.push({
-            label: `${d.getDate()}`,
-            title: `${d.getDate()} ${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`,
-            match: (t) => (t.date || '').startsWith(key)
-          });
+          buckets.push({ label: `${d.getDate()}`, title: `${d.getDate()} ${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`, match: (t) => (t.date || '').startsWith(key) });
         }
       } else {
         for (let i = 11; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
           const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          buckets.push({
-            label: MONTH_SHORT[d.getMonth()],
-            title: `${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`,
-            match: (t) => (t.date || '').startsWith(key)
-          });
+          buckets.push({ label: MONTH_SHORT[d.getMonth()], title: `${MONTH_LONG[d.getMonth()]} ${d.getFullYear()}`, match: (t) => (t.date || '').startsWith(key) });
         }
       }
 
@@ -1994,35 +2023,22 @@
       periodEl.textContent = statChartMode === 'daily' ? '30 hari terakhir' : '12 bulan terakhir';
 
       const maxVal = Math.max(...statChartData.map(d => d.income), 0);
-      let step = niceCeil(maxVal / 4);
-      if (!step) step = 25000;
+      let step = niceCeil(maxVal / 4); if (!step) step = 25000;
       const top = step * 4;
 
-      gridEl.innerHTML = [0, 1, 2, 3, 4].map(i =>
-        `<div class="absolute left-0 right-0 border-t border-appBorder" style="bottom:${i * 25}%"></div>`
-      ).join('');
-
+      gridEl.innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="absolute left-0 right-0 border-t border-appBorder" style="bottom:${i * 25}%"></div>`).join('');
       yAxisEl.innerHTML = [0, 1, 2, 3, 4].map(i => {
         const v = (top * i) / 4;
-        return `<span class="absolute right-0 text-[10px] font-medium text-appTextMuted leading-none"
-                      style="bottom:${i * 25}%; transform: translateY(50%);">${fmtShort(v)}</span>`;
+        return `<span class="absolute right-0 text-[10px] font-medium text-appTextMuted leading-none" style="bottom:${i * 25}%; transform: translateY(50%);">${fmtShort(v)}</span>`;
       }).join('');
 
       barsEl.innerHTML = statChartData.map((d, i) => {
         const isActive = i === statSelectedBarIndex;
         const isPositive = d.income > 0;
         const heightPct = isPositive ? Math.max((d.income / top) * 100, 3) : 0;
-
-        const barClass = isPositive
-          ? (isActive ? 'chart-bar-active' : 'chart-bar-idle')
-          : 'chart-bar-empty';
-
+        const barClass = isPositive ? (isActive ? 'chart-bar-active' : 'chart-bar-idle') : 'chart-bar-empty';
         const styleH = isPositive ? `height:${heightPct}%` : 'height:4px';
-
-        const marker = (isActive && isPositive) ? `
-          <span class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#0F5132] ring-[2.5px] ring-white shadow-md z-10"></span>
-          <span class="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-white/60"></span>
-        ` : '';
+        const marker = (isActive && isPositive) ? `<span class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#0F5132] ring-[2.5px] ring-white shadow-md z-10"></span><span class="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-white/60"></span>` : '';
 
         return `
           <div class="chart-col flex-1 h-full flex items-end cursor-pointer" onclick="selectStatChartBar(${i})">
@@ -2033,9 +2049,7 @@
         `;
       }).join('');
 
-      xAxisEl.innerHTML = statChartData.map((d, i) =>
-        `<span class="flex-1 text-center text-[9px] sm:text-[10px] font-bold transition-colors ${i === statSelectedBarIndex ? 'text-appTextPrimary' : 'text-appTextMuted'}">${d.label}</span>`
-      ).join('');
+      xAxisEl.innerHTML = statChartData.map((d, i) => `<span class="flex-1 text-center text-[9px] sm:text-[10px] font-bold transition-colors ${i === statSelectedBarIndex ? 'text-appTextPrimary' : 'text-appTextMuted'}">${d.label}</span>`).join('');
 
       requestAnimationFrame(renderStatChartTooltip);
       lucide.createIcons();
@@ -2047,12 +2061,10 @@
       if (!tooltipEl || !canvasEl) return;
 
       if (statSelectedBarIndex === null || !statChartData[statSelectedBarIndex]) {
-        tooltipEl.classList.add('hidden', 'opacity-0');
-        return;
+        tooltipEl.classList.add('hidden', 'opacity-0'); return;
       }
 
       const d = statChartData[statSelectedBarIndex];
-
       tooltipEl.innerHTML = `
         <div class="text-[10px] font-medium text-white/45 mb-2 whitespace-nowrap">${d.title}</div>
         <div class="flex items-center justify-between gap-6 text-[11px]">
@@ -2062,7 +2074,6 @@
       `;
 
       tooltipEl.classList.remove('hidden');
-
       const col = document.querySelectorAll('#stat-chart-bars .chart-col')[statSelectedBarIndex];
       if (!col) return;
       
@@ -2070,9 +2081,7 @@
       const canvasRect = canvasEl.getBoundingClientRect();
       const colRect = col.getBoundingClientRect();
       const barRect = bar.getBoundingClientRect();
-
-      const tw = tooltipEl.offsetWidth;
-      const th = tooltipEl.offsetHeight;
+      const tw = tooltipEl.offsetWidth; const th = tooltipEl.offsetHeight;
 
       let left = (colRect.left - canvasRect.left) + (colRect.width / 2) - (tw / 2);
       left = Math.max(2, Math.min(left, canvasRect.width - tw - 2));
@@ -2097,12 +2106,10 @@
 
     function setTimeframeMode(mode) {
       currentTimeframeMode = mode;
-
       document.querySelectorAll('.tfm-btn').forEach(btn => {
         btn.classList.remove('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
         btn.classList.add('bg-appBg', 'text-appTextSecondary');
       });
-
       const activeBtn = document.getElementById(`tfm-${mode}`);
       if (activeBtn) {
         activeBtn.classList.remove('bg-appBg', 'text-appTextSecondary');
@@ -2111,37 +2118,28 @@
 
       const pickerDate = document.getElementById('picker-container-date');
       const pickerMonth = document.getElementById('picker-container-month');
-
       if (mode === 'custom_date') {
-        pickerDate.classList.remove('hidden');
-        pickerMonth.classList.add('hidden');
+        pickerDate.classList.remove('hidden'); pickerMonth.classList.add('hidden');
       } else if (mode === 'month') {
-        pickerDate.classList.add('hidden');
-        pickerMonth.classList.remove('hidden');
+        pickerDate.classList.add('hidden'); pickerMonth.classList.remove('hidden');
       } else {
-        pickerDate.classList.add('hidden');
-        pickerMonth.classList.add('hidden');
+        pickerDate.classList.add('hidden'); pickerMonth.classList.add('hidden');
       }
-
       renderStatistics();
     }
 
     function calculateAverageIncomes() {
       const incomeTx = transactions.filter(t => t.type === 'Pemasukan');
-      
       if (incomeTx.length === 0) {
         document.getElementById('stat-avg-daily').textContent = 'Rp 0';
         document.getElementById('stat-avg-monthly').textContent = 'Rp 0';
         document.getElementById('stat-avg-yearly').textContent = 'Rp 0';
         return;
       }
-
       const totalIncome = incomeTx.reduce((sum, t) => sum + Number(t.amount), 0);
-
       const dates = incomeTx.map(t => new Date(t.date).getTime());
       const minDate = new Date(Math.min(...dates));
       const maxDate = new Date();
-      
       const diffTime = Math.abs(maxDate - minDate);
       const totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
       const totalMonths = Math.max(1, totalDays / 30);
@@ -2207,7 +2205,9 @@
       }).join('');
     }
 
-    // === FUNGSI EXPORT EXCEL ===
+    // ==========================================
+    // EXPORT EXCEL (DENGAN 3 SHEET)
+    // ==========================================
     function getAssetName(id) {
       const ast = assets.find(a => a.id === id);
       return ast ? ast.name : '-';
@@ -2219,15 +2219,20 @@
         return;
       }
 
-      const dataToExport = filteredTx.map(t => {
-        let asetStr = '';
-        if (t.type === 'Transfer') {
-          asetStr = `${getAssetName(t.fromAssetId)} -> ${getAssetName(t.toAssetId)}`;
-        } else {
-          asetStr = getAssetName(t.assetId);
-        }
+      const rutinData = [];
+      const asetData = [];
+      const utangData = [];
 
-        return {
+      filteredTx.forEach(t => {
+        let asetStr = t.type === 'Transfer' ? `${getAssetName(t.fromAssetId)} -> ${getAssetName(t.toAssetId)}` : getAssetName(t.assetId);
+        
+        // Cari tipe cashflow dari kategori
+        let cashflowType = 'Rutin'; // Default
+        const allCats = [...categories.income, ...categories.expense];
+        const foundCat = allCats.find(c => c.name === t.category);
+        if (foundCat) cashflowType = foundCat.cashflow;
+
+        const row = {
           'Tanggal': t.date,
           'Tipe': t.type,
           'Judul / Deskripsi': t.title,
@@ -2235,15 +2240,36 @@
           'Aset': asetStr,
           'Jumlah (Rp)': t.amount
         };
+
+        if (cashflowType === 'Aset') asetData.push(row);
+        else if (cashflowType === 'Utang') utangData.push(row);
+        else rutinData.push(row);
       });
 
-      const ws = XLSX.utils.json_to_sheet(dataToExport);
-      ws['!cols'] = [
-        { wch: 12 }, { wch: 15 }, { wch: 30 }, { wch: 20 }, { wch: 25 }, { wch: 15 }
-      ];
-
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Transaksi");
+      const cols = [{ wch: 12 }, { wch: 15 }, { wch: 30 }, { wch: 20 }, { wch: 25 }, { wch: 15 }];
+
+      if (rutinData.length > 0) {
+        const ws = XLSX.utils.json_to_sheet(rutinData);
+        ws['!cols'] = cols;
+        XLSX.utils.book_append_sheet(wb, ws, "Arus Kas Rutin");
+      }
+      if (asetData.length > 0) {
+        const ws = XLSX.utils.json_to_sheet(asetData);
+        ws['!cols'] = cols;
+        XLSX.utils.book_append_sheet(wb, ws, "Arus Kas Aset");
+      }
+      if (utangData.length > 0) {
+        const ws = XLSX.utils.json_to_sheet(utangData);
+        ws['!cols'] = cols;
+        XLSX.utils.book_append_sheet(wb, ws, "Arus Kas Utang");
+      }
+
+      if (wb.SheetNames.length === 0) {
+        alert('Tidak ada data valid untuk di-export.');
+        return;
+      }
+
       XLSX.writeFile(wb, filename);
     }
 
@@ -2251,7 +2277,7 @@
       const year = document.getElementById('export-year').value;
       if (!year || year.length !== 4) { alert('Masukkan tahun yang valid.'); return; }
       const filtered = transactions.filter(t => (t.date || '').startsWith(year));
-      generateExcelData(filtered, `Keuangan_Labib_Tahun_${year}.xlsx`);
+      generateExcelData(filtered, `Laporan_Cashflow_${year}.xlsx`);
     }
 
     function exportMonthlyData() {
@@ -2260,10 +2286,12 @@
       const filtered = transactions.filter(t => (t.date || '').startsWith(month));
       const dateObj = new Date(month + "-01");
       const monthName = dateObj.toLocaleString('id-ID', { month: 'long', year: 'numeric' });
-      generateExcelData(filtered, `Keuangan_Labib_${monthName.replace(/\s+/g, '_')}.xlsx`);
+      generateExcelData(filtered, `Laporan_Cashflow_${monthName.replace(/\s+/g, '_')}.xlsx`);
     }
 
-    // === UI INTERACTION ===
+    // ==========================================
+    // 7. UI INTERACTION & CRUD
+    // ==========================================
     function populateAssetDropdowns() {
       const opts = assets.map(a => `<option value="${a.id}">${a.name} (${formatRp(a.balance)})</option>`).join('');
       document.getElementById('input-tx-asset').innerHTML = opts;
@@ -2277,10 +2305,8 @@
       const select = document.getElementById('input-tx-asset');
       const preview = document.getElementById('tx-asset-logo-preview');
       if (!select || !preview) return;
-
       const assetId = select.value;
       const asset = assets.find(a => a.id === assetId);
-
       if (asset) {
         if (asset.logo) {
           preview.innerHTML = `<img src="${asset.logo}" class="w-full h-full object-cover" />`;
@@ -2300,24 +2326,16 @@
 
       const fromAsset = assets.find(a => a.id === fromSelect.value);
       const toAsset = assets.find(a => a.id === toSelect.value);
-
       const setPreview = (asset, el) => {
         if (asset) {
-          if (asset.logo) {
-            el.innerHTML = `<img src="${asset.logo}" class="w-full h-full object-cover" />`;
-          } else {
-            el.innerHTML = `<i data-lucide="${asset.icon || 'wallet'}" class="w-3.5 h-3.5"></i>`;
-            lucide.createIcons();
-          }
+          if (asset.logo) el.innerHTML = `<img src="${asset.logo}" class="w-full h-full object-cover" />`;
+          else { el.innerHTML = `<i data-lucide="${asset.icon || 'wallet'}" class="w-3.5 h-3.5"></i>`; lucide.createIcons(); }
         }
       };
       setPreview(fromAsset, fromPreview);
       setPreview(toAsset, toPreview);
     }
 
-    // ==========================================
-    // 6. CRUD OPERATIONS (SUPABASE)
-    // ==========================================
     async function handleAddTransaction(e) {
       e.preventDefault();
       const assetId = document.getElementById('input-tx-asset').value;
@@ -2464,28 +2482,18 @@
     function previewAssetLogo(event) {
       const file = event.target.files[0];
       if (!file) return;
-
-      if (!file.type.startsWith('image/')) {
-        alert('File harus berupa gambar (JPG/PNG).');
-        event.target.value = '';
-        return;
-      }
+      if (!file.type.startsWith('image/')) { alert('File harus berupa gambar (JPG/PNG).'); event.target.value = ''; return; }
 
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
           const maxSize = 256;
-          let w = img.width;
-          let h = img.height;
-          if (w > h) {
-            if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-          } else {
-            if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-          }
+          let w = img.width; let h = img.height;
+          if (w > h) { if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; } }
+          else { if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; } }
           const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.clearRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
@@ -2541,15 +2549,10 @@
 
     function switchTab(tabId) {
       document.querySelectorAll('.view-panel').forEach(panel => {
-        panel.classList.remove('active-panel');
-        panel.classList.add('hidden-panel');
+        panel.classList.remove('active-panel'); panel.classList.add('hidden-panel');
       });
-
       const target = document.getElementById(`view-${tabId}`);
-      if (target) {
-        target.classList.remove('hidden-panel');
-        target.classList.add('active-panel');
-      }
+      if (target) { target.classList.remove('hidden-panel'); target.classList.add('active-panel'); }
 
       document.querySelectorAll('.nav-desktop-btn').forEach(btn => {
         btn.classList.remove('bg-appAccent', 'text-appAccentText', 'font-semibold');
@@ -2562,75 +2565,61 @@
       }
 
       document.querySelectorAll('.nav-mobile-btn').forEach(btn => {
-        btn.classList.remove('text-appTextPrimary');
-        btn.classList.add('text-appTextMuted');
+        btn.classList.remove('text-appTextPrimary'); btn.classList.add('text-appTextMuted');
       });
       const activeMobileBtn = document.getElementById(`nav-mobile-${tabId}`);
-      if (activeMobileBtn) {
-        activeMobileBtn.classList.add('text-appTextPrimary');
-      }
+      if (activeMobileBtn) activeMobileBtn.classList.add('text-appTextPrimary');
 
       if (tabId === 'home') requestAnimationFrame(renderChartTooltip);
       if (tabId === 'statistics') {
         requestAnimationFrame(() => {
           const scrollWrapper = document.getElementById('stat-chart-scroll-wrapper');
           const xScrollWrapper = document.getElementById('stat-chart-x-scroll-wrapper');
-          
           if(scrollWrapper && xScrollWrapper) {
-            scrollWrapper.addEventListener('scroll', () => {
-              xScrollWrapper.scrollLeft = scrollWrapper.scrollLeft;
-            });
+            scrollWrapper.addEventListener('scroll', () => { xScrollWrapper.scrollLeft = scrollWrapper.scrollLeft; });
           }
           renderStatChartTooltip();
         });
       }
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function filterTransactions(type) {
       currentFilter = type;
       document.querySelectorAll('.tx-filter-btn').forEach(btn => {
-        btn.classList.remove('bg-appTextPrimary', 'text-appBg');
-        btn.classList.add('bg-appCard', 'text-appTextSecondary');
+        btn.classList.remove('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
+        btn.classList.add('bg-appBg', 'text-appTextSecondary', 'border', 'border-appBorder');
       });
-
       const activeBtn = document.getElementById(`filter-${type.toLowerCase()}`);
       if (activeBtn) {
-        activeBtn.classList.add('bg-appTextPrimary', 'text-appBg');
+        activeBtn.classList.remove('bg-appBg', 'text-appTextSecondary', 'border', 'border-appBorder');
+        activeBtn.classList.add('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
       }
-
       renderTransactions();
     }
 
     function setDateFilter(mode) {
       currentDateFilter = mode;
-
       document.querySelectorAll('.date-filter-btn').forEach(btn => {
         btn.classList.remove('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
-        btn.classList.add('bg-appCard', 'text-appTextSecondary', 'border', 'border-appBorder');
+        btn.classList.add('bg-appBg', 'text-appTextSecondary', 'border', 'border-appBorder');
       });
       const active = document.getElementById(`date-filter-${mode}`);
       if (active) {
-        active.classList.remove('bg-appCard', 'text-appTextSecondary', 'border', 'border-appBorder');
+        active.classList.remove('bg-appBg', 'text-appTextSecondary', 'border', 'border-appBorder');
         active.classList.add('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
       }
-
       const input = document.getElementById('date-filter-custom');
       if (input && mode !== 'custom') input.value = '';
-
       renderTransactions();
     }
 
     function setCustomDateFilter(value) {
-      if (!value) {
-        setDateFilter('all');
-        return;
-      }
+      if (!value) { setDateFilter('all'); return; }
       currentDateFilter = value;
       document.querySelectorAll('.date-filter-btn').forEach(btn => {
         btn.classList.remove('bg-appTextPrimary', 'text-appBg', 'shadow-sm');
-        btn.classList.add('bg-appCard', 'text-appTextSecondary', 'border', 'border-appBorder');
+        btn.classList.add('bg-appBg', 'text-appTextSecondary', 'border', 'border-appBorder');
       });
       renderTransactions();
     }
@@ -2640,10 +2629,7 @@
       openModal('tx-modal');
     }
 
-    function openTransferModal() { 
-      updateTransferPreviews();
-      openModal('transfer-modal'); 
-    }
+    function openTransferModal() { updateTransferPreviews(); openModal('transfer-modal'); }
     
     function openEditProfileModal() {
       document.getElementById('input-profile-name').value = userProfile.name;
@@ -2676,16 +2662,16 @@
         btnInc.className = 'py-2 text-xs font-bold rounded-xl transition-all bg-appCard text-appTextPrimary shadow-sm';
         btnExp.className = 'py-2 text-xs font-bold rounded-xl transition-all text-appTextSecondary';
       }
+      populateTxCategories();
     }
 
     // ==========================================
-    // 7. INITIALIZATION & PWA
+    // 8. INITIALIZATION
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme();
       updateThemeButtons();
       
-      // Set Toggle Glass Mode saat awal load
       const toggleBtn = document.getElementById('glass-toggle-btn');
       const toggleDot = document.getElementById('glass-toggle-dot');
       if (isGlassMode) {
@@ -2695,6 +2681,7 @@
 
       initAssetDragAndDrop();
       updateAssetEditButton();
+      renderCategories(); // Render kategori dari localstorage
       loadDataFromSupabase();
 
       if ('serviceWorker' in navigator) {
